@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xymon Vendo Machine</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="w-full max-w-4xl bg-white p-6 sm:p-10 rounded-lg shadow-xl border border-gray-200">
+        
+        <h1 class="text-4xl font-bold text-gray-800 text-center mb-2 leading-tight">
+            Xymon Vendo Machine
+        </h1>
+        <p class="text-center text-md text-gray-600 mb-8">
+            Enter cash and quantity for your purchase.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+            <!-- Snack 1: Pritos Ring -->
+            <div id="pritos-form-container" data-price="8.00" class="bg-gray-50 p-5 rounded-md shadow-md border border-gray-100">
+                <h2 class="text-xl font-semibold text-red-600 mb-3">Pritos Ring</h2>
+                <div class="mb-4">
+                    <img src="https://placehold.co/300x200/ef4444/ffffff?text=Pritos+Ring+8.00" alt="Pritos Ring Snack Bag" class="w-full h-32 object-cover rounded-sm mb-2 border border-gray-300">
+                    <p class="text-sm text-gray-700">Price: PHP 8.00</p>
+                </div>
+                
+                <form id="form-pritos" class="space-y-3">
+                    <div>
+                        <label for="pritos-cash" class="block text-sm font-medium text-gray-700">Cash (PHP)</label>
+                        <input type="number" id="pritos-cash" name="cash" step="0.01" min="1" placeholder="Cash Amount" class="mt-1 block w-full rounded-md border border-gray-300 shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500" required>
+                    </div>
+                    <div>
+                        <label for="pritos-quantity" class="block text-sm font-medium text-gray-700">Quantity</label>
+                        <input type="number" id="pritos-quantity" name="quantity" min="1" placeholder="Quantity" class="mt-1 block w-full rounded-md border border-gray-300 shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500" required>
+                    </div>
+                    <button type="submit" class="w-full py-2 px-4 rounded-md shadow-md text-sm font-medium text-white bg-red-500 hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500">
+                        Purchase
+                    </button>
+                </form>
+                <div id="result-pritos" class="mt-3 text-center text-sm font-medium min-h-[20px] flex items-center justify-center"></div>
+            </div>
+
+            <!-- Snack 2: Tini-Wini -->
+            <div id="tiniwini-form-container" data-price="5.50" class="bg-gray-50 p-5 rounded-md shadow-md border border-gray-100">
+                <h2 class="text-xl font-semibold text-blue-600 mb-3">Tini-Wini</h2>
+                <div class="mb-4">
+                    <img src="https://placehold.co/300x200/3b82f6/ffffff?text=Tini-Wini+5.50" alt="Tini-Wini Cookies Box" class="w-full h-32 object-cover rounded-sm mb-2 border border-gray-300">
+                    <p class="text-sm text-gray-700">Price: PHP 5.50</p>
+                </div>
+                <form id="form-tiniwini" class="space-y-3">
+                    <div>
+                        <label for="tiniwini-cash" class="block text-sm font-medium text-gray-700">Cash (PHP)</label>
+                        <input type="number" id="tiniwini-cash" name="cash" step="0.01" min="1" placeholder="Cash Amount" class="mt-1 block w-full rounded-md border border-gray-300 shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500" required>
+                    </div>
+                    <div>
+                        <label for="tiniwini-quantity" class="block text-sm font-medium text-gray-700">Quantity</label>
+                        <input type="number" id="tiniwini-quantity" name="quantity" min="1" placeholder="Quantity" class="mt-1 block w-full rounded-md border border-gray-300 shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500" required>
+                    </div>
+                    <button type="submit" class="w-full py-2 px-4 rounded-md shadow-md text-sm font-medium text-white bg-blue-500 hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                        Purchase
+                    </button>
+                </form>
+                <div id="result-tiniwini" class="mt-3 text-center text-sm font-medium min-h-[20px] flex items-center justify-center"></div>
+            </div>
+            
+            <!-- Snack 3: Cheez-It Crackers -->
+            <div id="cheezit-form-container" data-price="12.00" class="bg-gray-50 p-5 rounded-md shadow-md border border-gray-100">
+                <h2 class="text-xl font-semibold text-yellow-600 mb-3">Cheez-It Crackers</h2>
+                <div class="mb-4">
+                    <img src="https://placehold.co/300x200/eab308/ffffff?text=Cheez-It+12.00" alt="Cheez-It Crackers Box" class="w-full h-32 object-cover rounded-sm mb-2 border border-gray-300">
+                    <p class="text-sm text-gray-700">Price: PHP 12.00</p>
+                </div>
+                <form id="form-cheezit" class="space-y-3">
+                    <div>
+                        <label for="cheezit-cash" class="block text-sm font-medium text-gray-700">Cash (PHP)</label>
+                        <input type="number" id="cheezit-cash" name="cash" step="0.01" min="1" placeholder="Cash Amount" class="mt-1 block w-full rounded-md border border-gray-300 shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500" required>
+                    </div>
+                    <div>
+                        <label for="cheezit-quantity" class="block text-sm font-medium text-gray-700">Quantity</label>
+                        <input type="number" id="cheezit-quantity" name="quantity" min="1" placeholder="Quantity" class="mt-1 block w-full rounded-md border border-gray-300 shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500" required>
+                    </div>
+                    <button type="submit" class="w-full py-2 px-4 rounded-md shadow-md text-sm font-medium text-white bg-yellow-500 hover:bg-yellow-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500">
+                        Purchase
+                    </button>
+                </form>
+                <div id="result-cheezit" class="mt-3 text-center text-sm font-medium min-h-[20px] flex items-center justify-center"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const API_PATH = '/api/vend_snack.php'; 
+
+        const formatCurrency = (amount) => `PHP ${parseFloat(amount).toFixed(2)}`;
+
+        function simulateFetchApi(url, options) {
+            return new Promise(resolve => {
+                setTimeout(() => {
+                    let responseData = {};
+                    let status = 200;
+
+                    try {
+                        const formData = JSON.parse(options.body);
+                        const { item, cash, quantity, price } = formData;
+
+                        const fCash = parseFloat(cash);
+                        const fQuantity = parseInt(quantity, 10);
+                        const fPrice = parseFloat(price);
+
+                        if (isNaN(fCash) || fCash <= 0) {
+                            responseData = { success: false, error: 'Invalid cash amount.', code: 'INVALID_CASH' };
+                            status = 400;
+                        } else if (isNaN(fQuantity) || fQuantity <= 0) {
+                            responseData = { success: false, error: 'Invalid quantity.', code: 'INVALID_QUANTITY' };
+                            status = 400;
+                        } else {
+                            const totalCost = fPrice * fQuantity;
+
+                            if (fCash < totalCost) {
+                                const needed = totalCost - fCash;
+                                responseData = { success: false, error: `Insufficient cash. Need ${formatCurrency(needed)} more.`, code: 'INSUFFICIENT_FUNDS' };
+                                status = 402;
+                            } else {
+                                const change = fCash - totalCost;
+                                responseData = { 
+                                    success: true, 
+                                    message: `Dispensed ${fQuantity} x ${item}. Change: ${formatCurrency(change)}`, 
+                                    change: parseFloat(change.toFixed(2))
+                                };
+                            }
+                        }
+
+                    } catch (e) {
+                        responseData = { success: false, error: 'System Error.', code: 'SERVER_ERROR' };
+                        status = 500;
+                    }
+
+                    resolve({
+                        status: status,
+                        json: () => Promise.resolve(responseData),
+                        ok: status >= 200 && status < 300,
+                    });
+
+                }, 800);
+            });
+        }
+
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const form = event.target;
+            const container = form.closest('[data-price]');
+            const itemName = container.querySelector('h2').textContent;
+            const itemPrice = parseFloat(container.dataset.price);
+            const resultDiv = document.getElementById(`result-${form.id.split('-')[1]}`);
+            
+            const cashInput = form.elements.namedItem('cash');
+            const quantityInput = form.elements.namedItem('quantity');
+            
+            const cash = cashInput.value;
+            const quantity = quantityInput.value;
+
+            // Simple client-side check for empty fields
+            if (!cash || !quantity) {
+                resultDiv.innerHTML = '<span class="text-red-500">Fill both fields.</span>';
+                return;
+            }
+
+            const postData = {
+                item: itemName,
+                price: itemPrice,
+                cash: parseFloat(cash),
+                quantity: parseInt(quantity, 10),
+            };
+
+            const submitButton = form.querySelector('button[type="submit"]');
+            submitButton.disabled = true;
+            submitButton.innerHTML = 'Processing...';
+            resultDiv.innerHTML = '<span class="text-gray-500">Connecting...</span>';
+
+            try {
+                const response = await simulateFetchApi(API_PATH, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(postData)
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    resultDiv.innerHTML = `<span class="text-green-600 font-bold">${data.message}</span>`;
+                } else {
+                    resultDiv.innerHTML = `<span class="text-red-600 font-bold">${data.error}</span>`;
+                }
+
+            } catch (error) {
+                console.error("Fetch failed:", error);
+                resultDiv.innerHTML = '<span class="text-red-600 font-bold">Network or System Error.</span>';
+            } finally {
+                submitButton.disabled = false;
+                submitButton.innerHTML = `Purchase`;
+                // Clear inputs for next transaction (optional cleanup)
+                // cashInput.value = '';
+                // quantityInput.value = '';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('form-pritos').addEventListener('submit', handleFormSubmit);
+            document.getElementById('form-tiniwini').addEventListener('submit', handleFormSubmit);
+            document.getElementById('form-cheezit').addEventListener('submit', handleFormSubmit);
+        });
+    </script>
+</body>
+</html>
